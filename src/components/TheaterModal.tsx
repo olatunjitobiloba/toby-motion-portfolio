@@ -50,7 +50,7 @@ export const TheaterModal: React.FC<TheaterModalProps> = ({
 
         <div className="hidden md:flex items-center gap-6">
           <span>
-            {work.index} // {work.client}
+            {work.index} · {work.client}
           </span>
           <span className="text-[#5E5C57]">{work.specs}</span>
         </div>
@@ -119,13 +119,13 @@ export const TheaterModal: React.FC<TheaterModalProps> = ({
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9892]">
             {work.category} — {work.year}
           </p>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl italic text-[#F2EFEA]">
-            {work.titleTop} <span className="not-italic">{work.titleBottom}</span>
+          <h2 className="mt-1 font-display font-medium tracking-[-0.03em] text-3xl sm:text-4xl text-[#F6F5F1]">
+            {work.titleTop} {work.titleBottom}
           </h2>
         </div>
 
         <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5C57]">
-          {work.client} // {work.timecode}
+          {work.client} · {work.timecode}
         </div>
       </div>
     </motion.div>

@@ -9,7 +9,7 @@ export const ViewfinderBrackets: React.FC<Props> = ({
   active = true,
   className = "",
 }) => {
-  const color = active ? "border-[#F2EFEA]/85" : "border-[#F2EFEA]/25";
+  const color = active ? "border-white/90" : "border-white/35";
   return (
     <div
       aria-hidden="true"

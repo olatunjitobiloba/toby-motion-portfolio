@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-hand: "Caveat", cursive;
 }
 
 :root {
-  color-scheme: dark;
-  --bg-canvas: #0d0d0f;
-  --bg-surface: #151518;
-  --ink-primary: #f2efea;
-  --ink-secondary: #9a9892;
-  --ink-tertiary: #5e5c57;
-  --border-hairline: rgba(242, 239, 234, 0.08);
+  color-scheme: light;
+  --bg-canvas: #f6f5f1;
+  --bg-surface: #eceae3;
+  --ink-primary: #121211;
+  --ink-secondary: #666560;
+  --ink-tertiary: #94928b;
+  --border-hairline: rgba(18, 18, 17, 0.09);
   --accent-tally: #d93829;
-  --accent-note: #5da9ff;
+  --accent-note: #2563eb;
 }
 
 html {
@@ -25,7 +25,10 @@ html {
   color: var(--ink-primary);
 }
 
-/* 21st.dev @reacthive/reel-reveal masked kinetic line rise */
+.font-display {
+  font-family: var(--font-display);
+}
+
 .nl-line {
   overflow: hidden;
   padding-bottom: 0.08em;
@@ -73,7 +76,6 @@ html {
   }
 }
 
-/* Underline sweep links */
 .link-sweep {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0% 100%;
@@ -96,7 +98,6 @@ html {
   background-size: 0% 1px;
 }
 
-/* Subtle horizontal scrollbar hiding for film-strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
