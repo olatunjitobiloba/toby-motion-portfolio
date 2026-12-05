@@ -60,9 +60,9 @@ export const KineticBand: React.FC = () => {
       {/* Giant Horizontal Scroll-Scrubbed Typography */}
       <motion.div style={{ x: xText }} className="whitespace-nowrap">
         <p className="font-display font-medium tracking-[-0.045em] text-[clamp(3.2rem,8vw,8.5rem)] leading-none text-[#121211]">
-          FRAMES IN MOTION{" "}
-          <span className="text-[#D93829]">·</span> BUILT FOR ROOM SCALE{" "}
-          <span className="text-[#D93829]">·</span> 2025–2026 REELS
+          STAGE MOTION{" "}
+          <span className="text-[#D93829]">·</span> TITLE DESIGN{" "}
+          <span className="text-[#D93829]">·</span> 2026
         </p>
       </motion.div>
     </section>
