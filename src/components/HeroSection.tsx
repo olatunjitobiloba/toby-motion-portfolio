@@ -183,10 +183,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Play className="h-3 w-3 fill-[#D93829] text-[#D93829]" />
               <span>Play Reel</span>
             </div>
-
-            <span className="absolute bottom-3.5 right-3.5 font-mono text-[10px] tracking-[0.12em] text-white/85">
-              {featured.timecode}
-            </span>
           </motion.button>
         </motion.div>
       </div>

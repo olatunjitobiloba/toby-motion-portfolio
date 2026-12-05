@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
-import { SELECTED_WORKS, FULL_ARCHIVE, PortfolioItem } from "../data/works";
+import { SELECTED_WORKS, PortfolioItem } from "../data/works";
 import { ViewfinderBrackets } from "./ViewfinderBrackets";
 import { springFluid, springSnappy } from "../lib/springs";
 
@@ -325,28 +325,22 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <ViewfinderBrackets active={false} className="group-hover:opacity-100" />
-                <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.14em] text-white/90 bg-black/55 px-2 py-0.5 rounded">
-                  {w.index} · {w.year}
-                </span>
               </div>
 
-              <div className="mt-3 flex items-baseline justify-between gap-4">
+              <div className="mt-3">
                 <h3 className="font-display font-medium tracking-[-0.02em] text-2xl text-[#121211]">
                   {w.titleTop} {w.titleBottom}
                 </h3>
-                <span className="font-mono text-[11px] text-[#94928B]">
-                  {w.timecode}
-                </span>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666560]">
+                  {w.client}
+                </p>
               </div>
-              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666560]">
-                {w.client}
-              </p>
             </motion.article>
           ))}
         </div>
       )}
 
-      {/* Link to Dedicated Full Archive Page */}
+      {/* Link to Dedicated More Works Page */}
       <div className="mt-14 flex items-center justify-end border-t border-black/[0.09] pt-8">
         <motion.button
           type="button"
@@ -355,7 +349,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
           onClick={onOpenArchive}
           className="link-sweep-reverse font-mono text-xs uppercase tracking-[0.14em] text-[#121211] cursor-pointer"
         >
-          See Full Archive ({FULL_ARCHIVE.length}) →
+          See More Works →
         </motion.button>
       </div>
     </section>

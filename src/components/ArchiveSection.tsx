@@ -46,7 +46,7 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
         </motion.button>
 
         <span className="hidden sm:inline font-mono text-[11px] tracking-[0.16em] uppercase text-[#94928B]">
-          Oluwatobiloba · Archive
+          Oluwatobiloba · Works
         </span>
 
         <a
@@ -63,13 +63,13 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
             Complete Catalog · {String(items.length).padStart(2, "0")} Items
           </p>
           <h1 className="mt-2 font-display font-medium tracking-[-0.035em] text-5xl sm:text-6xl text-[#121211]">
-            Full Archive
+            More Works
           </h1>
         </div>
 
         <div
           role="tablist"
-          aria-label="Filter archive by category"
+          aria-label="Filter works by category"
           className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full border border-black/[0.09] bg-[#ECEAE3] p-1"
         >
           {FILTERS.map((tab) => {
@@ -100,16 +100,17 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Natural-aspect masonry: zero black bars, zero cropping */}
+      <div className="columns-1 gap-6 space-y-10 sm:columns-2 lg:columns-3">
         {items.map((item) => (
           <motion.article
             key={item.id}
             onClick={() => onSelectItem(item)}
             whileHover={{ y: -3 }}
             transition={springSnappy}
-            className="group cursor-pointer"
+            className="group break-inside-avoid cursor-pointer"
           >
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-black/[0.09] bg-[#121211]">
+            <div className="relative overflow-hidden rounded-xl border border-black/[0.09] bg-[#ECEAE3]">
               {item.kind === "video" ? (
                 <video
                   src={item.previewSrc ?? item.src}
@@ -120,40 +121,30 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
                   preload="none"
                   onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
                   onMouseLeave={(e) => e.currentTarget.pause()}
-                  className={`h-full w-full ${
-                    item.fit === "contain" ? "object-contain" : "object-cover"
-                  } transition-transform duration-500 group-hover:scale-[1.03]`}
+                  className="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               ) : (
                 <img
                   src={item.src}
                   alt={`${item.titleTop} ${item.titleBottom}`.trim()}
                   loading="lazy"
-                  className={`h-full w-full ${
-                    item.fit === "contain" ? "object-contain" : "object-cover"
-                  } transition-transform duration-500 group-hover:scale-[1.03]`}
+                  className="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               )}
               <ViewfinderBrackets
                 active={false}
                 className="group-hover:opacity-100"
               />
-              <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.14em] text-white/90 bg-black/55 px-2 py-0.5 rounded">
-                {item.index} · {item.year}
-              </span>
             </div>
 
-            <div className="mt-3 flex items-baseline justify-between gap-4">
+            <div className="mt-3">
               <h3 className="font-display font-medium tracking-[-0.02em] text-xl text-[#121211]">
                 {item.titleTop} {item.titleBottom}
               </h3>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94928B]">
-                {item.timecode}
-              </span>
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666560]">
+                {item.client}
+              </p>
             </div>
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666560]">
-              {item.client}
-            </p>
           </motion.article>
         ))}
       </div>

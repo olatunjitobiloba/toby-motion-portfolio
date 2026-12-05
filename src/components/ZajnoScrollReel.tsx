@@ -132,18 +132,12 @@ export const ZajnoScrollReel: React.FC<ZajnoScrollReelProps> = ({
                       </span>
                     </div>
 
-                    <span className="absolute top-3 left-3 rounded bg-black/60 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-white">
-                      {work.index} · {work.year}
-                    </span>
                   </div>
 
-                  <div className="mt-3 flex items-baseline justify-between gap-4">
+                  <div className="mt-3">
                     <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-[#121211]">
                       {work.titleTop} {work.titleBottom}
                     </h3>
-                    <span className="font-mono text-[11px] text-[#94928B]">
-                      {work.timecode}
-                    </span>
                   </div>
                 </motion.button>
               );
