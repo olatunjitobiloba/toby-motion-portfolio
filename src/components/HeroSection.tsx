@@ -76,17 +76,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           Motion Graphics · Creative Direction · Stage Visuals
         </p>
 
-        <h1 className="font-display font-medium tracking-[-0.045em] leading-[0.94] text-[clamp(2.9rem,6.9vw,7.4rem)] text-[#121211]">
+        <h1 className="font-display font-medium tracking-[-0.045em] leading-[0.94] text-[clamp(3.1rem,7.2vw,7.8rem)] text-[#121211]">
           <span className="nl-line block">
-            <span>Frames built to hold</span>
+            <span>I bring events</span>
           </span>
           <span className="nl-line nl-line-delay block lg:pl-[14vw]">
             <span>
-              a room in{" "}
-              <span className="text-[#D93829]">motion.</span>
+              to <span className="text-[#D93829]">life.</span>
             </span>
           </span>
         </h1>
+
+        <p
+          className="nl-fade mt-5 lg:pl-[14vw] text-base sm:text-xl font-normal tracking-[-0.015em] text-[#666560]"
+          style={{ animationDelay: "0.28s" }}
+        >
+          I design the graphics first, then animate them.
+        </p>
       </motion.div>
 
       {/* Bottom Split: Plain Studio Bio (Left) + Morphing Reel Reveal Card (Right) */}
