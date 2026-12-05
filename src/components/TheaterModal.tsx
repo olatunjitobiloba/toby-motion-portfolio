@@ -117,7 +117,7 @@ export const TheaterModal: React.FC<TheaterModalProps> = ({
       <div className="flex flex-col gap-2 border-t border-white/[0.08] pt-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9892]">
-            {work.category} — {work.year}
+            {work.category} · {work.year}
           </p>
           <h2 className="mt-1 font-display font-medium tracking-[-0.03em] text-3xl sm:text-4xl text-[#F6F5F1]">
             {work.titleTop} {work.titleBottom}

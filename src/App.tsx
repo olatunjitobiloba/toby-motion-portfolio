@@ -105,7 +105,7 @@ export function App() {
                   <div>
                     <span className="font-mono text-xs text-[#D93829]">02</span>
                     <h3 className="mt-2 font-display font-medium tracking-[-0.02em] text-2xl text-[#121211]">
-                      Poster-to-Motion
+                      Poster to Motion
                     </h3>
                     <p className="mt-1.5 text-sm text-[#666560]">
                       Turning still key art into moving titles.
@@ -118,7 +118,7 @@ export function App() {
                       Title Sequences &amp; Edits
                     </h3>
                     <p className="mt-1.5 text-sm text-[#666560]">
-                      Teasers, broadcast promos, and rhythm-driven cuts.
+                      Teasers, broadcast promos, and rhythmic cuts.
                     </p>
                   </div>
                 </div>
