@@ -77,18 +77,18 @@ export function App() {
                 id="craft"
                 className="border-t border-black/[0.09] px-[5vw] py-20"
               >
-                <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                  <div>
-                    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#666560]">
-                      Disciplines
+                <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                  <h2 className="font-display font-medium tracking-[-0.03em] text-4xl sm:text-5xl text-[#121211]">
+                    What I make
+                  </h2>
+                  <div className="md:text-right">
+                    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#94928B]">
+                      Tools Used
                     </p>
-                    <h2 className="mt-2 font-display font-medium tracking-[-0.03em] text-4xl sm:text-5xl text-[#121211]">
-                      What I make
-                    </h2>
+                    <p className="mt-1 text-sm leading-relaxed text-[#666560]">
+                      After Effects, Photoshop, and Premiere Pro.
+                    </p>
                   </div>
-                  <p className="max-w-sm text-sm leading-relaxed text-[#666560]">
-                    After Effects, Photoshop, and Premiere Pro.
-                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-8 border-t border-black/[0.09] pt-10 md:grid-cols-3">

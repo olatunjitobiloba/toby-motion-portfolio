@@ -347,10 +347,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
       )}
 
       {/* Link to Dedicated Full Archive Page */}
-      <div className="mt-14 flex items-center justify-between border-t border-black/[0.09] pt-8">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94928B]">
-          Showing {SELECTED_WORKS.length} curated pieces
-        </span>
+      <div className="mt-14 flex items-center justify-end border-t border-black/[0.09] pt-8">
         <motion.button
           type="button"
           whileTap={{ scale: 0.97 }}
