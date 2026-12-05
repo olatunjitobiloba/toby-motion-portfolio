@@ -143,7 +143,7 @@ export function App() {
                 </div>
 
                 <div className="font-mono text-[11px] tracking-[0.12em] uppercase text-[#94928B]">
-                  © 2026 Oluwatobiloba Olatunji — Motion Portfolio
+                  © 2026 Oluwatobiloba Olatunji · Motion Portfolio
                 </div>
               </div>
             </footer>

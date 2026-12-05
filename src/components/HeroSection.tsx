@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           Motion Graphics · Creative Direction · Stage Visuals
         </p>
 
-        <h1 className="font-display font-medium tracking-[-0.045em] leading-[0.94] text-[clamp(3.1rem,7.2vw,7.8rem)] text-[#121211]">
+        <h1 className="font-display font-medium tracking-[-0.045em] leading-[1.02] text-[clamp(3.1rem,7.2vw,7.8rem)] text-[#121211]">
           <span className="nl-line block">
             <span>I bring events</span>
           </span>

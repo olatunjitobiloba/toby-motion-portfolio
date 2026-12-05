@@ -31,8 +31,8 @@ html {
 
 .nl-line {
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 .nl-line > span {
