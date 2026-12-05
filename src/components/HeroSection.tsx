@@ -122,7 +122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="relative self-start lg:self-end"
         >
           <div
-            className="nl-fade pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-9 -left-24 select-none"
+            className="nl-fade pointer-events-none flex items-center gap-1.5 mb-2 pl-1 lg:mb-0 lg:pl-0 lg:absolute lg:-top-9 lg:-left-24 select-none"
             style={{ animationDelay: "1.25s" }}
           >
             <span className="-rotate-6 font-hand text-xl text-[#2563EB]">
