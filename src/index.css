@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0d0d0f;
+  --bg-surface: #151518;
+  --ink-primary: #f2efea;
+  --ink-secondary: #9a9892;
+  --ink-tertiary: #5e5c57;
+  --border-hairline: rgba(242, 239, 234, 0.08);
+  --accent-tally: #d93829;
+  --accent-note: #5da9ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+/* 21st.dev @reacthive/reel-reveal masked kinetic line rise */
+.nl-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.nl-line > span {
+  display: inline-block;
+  transform: translateY(108%);
+  animation: nl-rise 1.05s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.nl-line-delay > span {
+  animation-delay: 0.13s;
+}
+
+.nl-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: nl-fade-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.nl-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nl-stroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nl-rise {
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes nl-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes nl-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Underline sweep links */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.link-sweep:hover {
+  background-size: 100% 1px;
+}
+
+.link-sweep-reverse {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: background-size 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.link-sweep-reverse:hover {
+  background-size: 0% 1px;
+}
+
+/* Subtle horizontal scrollbar hiding for film-strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-line > span,
+  .nl-fade,
+  .nl-draw {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
