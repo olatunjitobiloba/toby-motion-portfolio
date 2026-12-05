@@ -130,8 +130,46 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     posterSrc: "/posters/convo-2025.jpg",
   },
   {
-    id: "testimony-night-2025",
+    id: "freeze-frame-suwa",
     index: "03",
+    kind: "video",
+    titleTop: "Freeze Frame V3:",
+    titleBottom: "Suwa Cut",
+    client: "Executive Teaser Series",
+    category: "TEASERS & EDITS",
+    year: "2026",
+    specs: "1080x1920 · 30 FPS",
+    timecode: "00:00:18",
+    src: "/media/freeze-frame-suwa.mp4",
+    previewSrc: "/media-web/freeze-frame-suwa.mp4",
+    posterSrc: "/posters/freeze-frame-suwa.jpg",
+  },
+  {
+    id: "faithful-swep",
+    index: "04",
+    kind: "video",
+    titleTop: "Faithful —",
+    titleBottom: "SWEP Choir",
+    client: "Nathaniel Bassey Cover",
+    category: "SONG COVERS",
+    year: "2025",
+    specs: "1920x1080 · 30 FPS",
+    timecode: "00:00:12",
+    src: "/media/faithful-swep.mp4",
+    previewSrc: "/media-web/faithful-swep.mp4",
+    posterSrc: "/posters/faithful-swep.jpg",
+  },
+];
+
+export const FULL_ARCHIVE: PortfolioItem[] = [
+  ...SCROLL_REEL_WORKS,
+  ...SELECTED_WORKS.map((w, idx) => ({
+    ...w,
+    index: String(SCROLL_REEL_WORKS.length + idx + 1).padStart(2, "0"),
+  })),
+  {
+    id: "testimony-night-2025",
+    index: "10",
     kind: "video",
     titleTop: "Testimony",
     titleBottom: "Night 2025",
@@ -146,7 +184,7 @@ export const SELECTED_WORKS: PortfolioItem[] = [
   },
   {
     id: "carol-edit-2025",
-    index: "04",
+    index: "11",
     kind: "video",
     titleTop: "Carol",
     titleBottom: "Highlight Cut",
@@ -159,17 +197,9 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     previewSrc: "/media-web/carol-edit-2025.mp4",
     posterSrc: "/posters/carol-edit-2025.jpg",
   },
-];
-
-export const FULL_ARCHIVE: PortfolioItem[] = [
-  ...SCROLL_REEL_WORKS,
-  ...SELECTED_WORKS.map((w, idx) => ({
-    ...w,
-    index: String(SCROLL_REEL_WORKS.length + idx + 1).padStart(2, "0"),
-  })),
   {
     id: "thursday-2025",
-    index: "10",
+    index: "12",
     kind: "video",
     titleTop: "Thursday",
     titleBottom: "Service Motion",
@@ -185,7 +215,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   // Verified Graphic Designs
   {
     id: "des-advantage",
-    index: "11",
+    index: "13",
     kind: "image",
     titleTop: "The Advantage",
     titleBottom: "CUMD Poster",
@@ -199,7 +229,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-here-knees",
-    index: "12",
+    index: "14",
     kind: "image",
     titleTop: "Here on",
     titleBottom: "Our Knees",
@@ -213,7 +243,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-crossover",
-    index: "13",
+    index: "15",
     kind: "image",
     titleTop: "Cross Over",
     titleBottom: "Jesus Court 2025",
@@ -227,7 +257,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-thursday",
-    index: "14",
+    index: "16",
     kind: "image",
     titleTop: "Thursday",
     titleBottom: "Service Poster",
@@ -241,7 +271,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-christmas",
-    index: "15",
+    index: "17",
     kind: "image",
     titleTop: "Christmas",
     titleBottom: "Key Visual",
@@ -255,7 +285,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-worship",
-    index: "16",
+    index: "18",
     kind: "image",
     titleTop: "Worship",
     titleBottom: "Study W",
@@ -269,7 +299,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-21",
-    index: "17",
+    index: "19",
     kind: "image",
     titleTop: "Visual",
     titleBottom: "Study 2.1",
