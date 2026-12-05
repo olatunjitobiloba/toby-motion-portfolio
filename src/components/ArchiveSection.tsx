@@ -112,7 +112,7 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
             <div className="relative aspect-video overflow-hidden rounded-xl border border-black/[0.09] bg-[#121211]">
               {item.kind === "video" ? (
                 <video
-                  src={item.src}
+                  src={item.previewSrc ?? item.src}
                   poster={item.posterSrc}
                   muted
                   loop
@@ -120,14 +120,18 @@ export const ArchiveSection: React.FC<ArchivePageProps> = ({
                   preload="none"
                   onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
                   onMouseLeave={(e) => e.currentTarget.pause()}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className={`h-full w-full ${
+                    item.fit === "contain" ? "object-contain" : "object-cover"
+                  } transition-transform duration-500 group-hover:scale-[1.03]`}
                 />
               ) : (
                 <img
                   src={item.src}
-                  alt={`${item.titleTop} ${item.titleBottom}`}
+                  alt={`${item.titleTop} ${item.titleBottom}`.trim()}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className={`h-full w-full ${
+                    item.fit === "contain" ? "object-contain" : "object-cover"
+                  } transition-transform duration-500 group-hover:scale-[1.03]`}
                 />
               )}
               <ViewfinderBrackets

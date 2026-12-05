@@ -18,6 +18,7 @@ export interface PortfolioItem {
   src: string;
   posterSrc: string;
   previewSrc?: string;
+  fit?: "cover" | "contain";
 }
 
 export const SCROLL_REEL_WORKS: PortfolioItem[] = [
@@ -168,38 +169,24 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
     index: String(SCROLL_REEL_WORKS.length + idx + 1).padStart(2, "0"),
   })),
   {
-    id: "testimony-night-2025",
-    index: "10",
-    kind: "video",
-    titleTop: "Testimony",
-    titleBottom: "Night 2025",
-    client: "CU Chapel Visuals",
-    category: "STAGE MOTION",
-    year: "2025",
-    specs: "1920x1080 · 30 FPS",
-    timecode: "00:00:22",
-    src: "/media/testimony-night-2025.mp4",
-    previewSrc: "/media-web/testimony-night-2025.mp4",
-    posterSrc: "/posters/testimony-night-2025.jpg",
-  },
-  {
     id: "carol-edit-2025",
-    index: "11",
+    index: "10",
     kind: "video",
     titleTop: "Carol",
     titleBottom: "Highlight Cut",
     client: "CU Carol Service",
     category: "TEASERS & EDITS",
     year: "2025",
-    specs: "1920x1080 · 30 FPS",
+    specs: "1080x1920 · 30 FPS",
     timecode: "00:00:15",
     src: "/media/carol-edit-2025.mp4",
     previewSrc: "/media-web/carol-edit-2025.mp4",
     posterSrc: "/posters/carol-edit-2025.jpg",
+    fit: "contain",
   },
   {
     id: "thursday-2025",
-    index: "12",
+    index: "11",
     kind: "video",
     titleTop: "Thursday",
     titleBottom: "Service Motion",
@@ -215,7 +202,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   // Verified Graphic Designs
   {
     id: "des-advantage",
-    index: "13",
+    index: "12",
     kind: "image",
     titleTop: "The Advantage",
     titleBottom: "CUMD Poster",
@@ -229,7 +216,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-here-knees",
-    index: "14",
+    index: "13",
     kind: "image",
     titleTop: "Here on",
     titleBottom: "Our Knees",
@@ -243,7 +230,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-crossover",
-    index: "15",
+    index: "14",
     kind: "image",
     titleTop: "Cross Over",
     titleBottom: "Jesus Court 2025",
@@ -257,7 +244,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-thursday",
-    index: "16",
+    index: "15",
     kind: "image",
     titleTop: "Thursday",
     titleBottom: "Service Poster",
@@ -271,7 +258,7 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-christmas",
-    index: "17",
+    index: "16",
     kind: "image",
     titleTop: "Christmas",
     titleBottom: "Key Visual",
@@ -285,10 +272,10 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-worship",
-    index: "18",
+    index: "17",
     kind: "image",
     titleTop: "Worship",
-    titleBottom: "Study W",
+    titleBottom: "",
     client: "Editorial Design",
     category: "DESIGNS",
     year: "2025",
@@ -299,10 +286,10 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
   },
   {
     id: "des-21",
-    index: "19",
+    index: "18",
     kind: "image",
-    titleTop: "Visual",
-    titleBottom: "Study 2.1",
+    titleTop: "Christmas",
+    titleBottom: "Design",
     client: "Editorial Design",
     category: "DESIGNS",
     year: "2024",
@@ -310,5 +297,6 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
     timecode: "STILL",
     src: "/designs/design-2-1.png",
     posterSrc: "/designs/design-2-1.png",
+    fit: "contain",
   },
 ];
