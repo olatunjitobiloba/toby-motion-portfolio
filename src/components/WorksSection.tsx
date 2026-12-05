@@ -128,7 +128,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
 
                 <motion.div
                   key={activeWork.id}
-                  layoutId={`reel-stage-${activeWork.id}`}
+                  layoutId={`strip-reel-stage-${activeWork.id}`}
                   onClick={() => onSelectWork(activeWork)}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
@@ -136,7 +136,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                   className="group relative w-[86vw] max-w-2xl aspect-video overflow-hidden rounded-xl border border-black/15 bg-[#121211] shadow-[0_12px_40px_rgba(18,18,17,0.12)] cursor-pointer"
                 >
                   <video
-                    src={activeWork.src}
+                    src={activeWork.previewSrc ?? activeWork.src}
                     poster={activeWork.posterSrc}
                     autoPlay
                     muted
@@ -278,8 +278,8 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
                   <>
                     <div className="relative aspect-video overflow-hidden rounded-lg bg-[#121211]">
                       <video
-                        key={preview.src}
-                        src={preview.src}
+                        key={preview.previewSrc ?? preview.src}
+                        src={preview.previewSrc ?? preview.src}
                         poster={preview.posterSrc}
                         autoPlay
                         muted
@@ -316,7 +316,7 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
             >
               <div className="relative aspect-video overflow-hidden rounded-xl border border-black/[0.09] bg-[#121211]">
                 <video
-                  src={w.src}
+                  src={w.previewSrc ?? w.src}
                   poster={w.posterSrc}
                   muted
                   loop

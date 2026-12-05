@@ -17,9 +17,10 @@ export interface PortfolioItem {
   timecode: string;
   src: string;
   posterSrc: string;
+  previewSrc?: string;
 }
 
-export const SELECTED_WORKS: PortfolioItem[] = [
+export const SCROLL_REEL_WORKS: PortfolioItem[] = [
   {
     id: "thank-you-medley",
     index: "01",
@@ -32,6 +33,7 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 29.97 FPS",
     timecode: "00:00:12",
     src: "/media/thank-you-medley-2026.mp4",
+    previewSrc: "/media-web/thank-you-medley-2026.mp4",
     posterSrc: "/posters/thank-you-medley-2026.jpg",
   },
   {
@@ -46,6 +48,7 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:15",
     src: "/media/jesus-eddie-james-carol-2026.mp4",
+    previewSrc: "/media-web/jesus-eddie-james-carol-2026.mp4",
     posterSrc: "/posters/jesus-eddie-james-carol-2026.jpg",
   },
   {
@@ -60,6 +63,7 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1080x1920 · 30 FPS",
     timecode: "00:00:18",
     src: "/media/freeze-frame-onyi.mp4",
+    previewSrc: "/media-web/freeze-frame-onyi.mp4",
     posterSrc: "/posters/freeze-frame-onyi.jpg",
   },
   {
@@ -74,6 +78,7 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:28",
     src: "/media/cu-founders-day-2526.mp4",
+    previewSrc: "/media-web/cu-founders-day-2526.mp4",
     posterSrc: "/posters/cu-founders-day-2526.jpg",
   },
   {
@@ -88,11 +93,15 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:20",
     src: "/media/convocation-2025.mp4",
+    previewSrc: "/media-web/convocation-2025.mp4",
     posterSrc: "/posters/convocation-2025.jpg",
   },
+];
+
+export const SELECTED_WORKS: PortfolioItem[] = [
   {
     id: "theme-sunday-2025",
-    index: "06",
+    index: "01",
     kind: "video",
     titleTop: "Theme Sunday",
     titleBottom: "29th June 2025",
@@ -102,11 +111,12 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:21",
     src: "/media/theme-sunday-2025.mp4",
+    previewSrc: "/media-web/theme-sunday-2025.mp4",
     posterSrc: "/posters/theme-sunday-2025.jpg",
   },
   {
     id: "convo-2025",
-    index: "07",
+    index: "02",
     kind: "video",
     titleTop: "Convo",
     titleBottom: "Promo Cut",
@@ -116,15 +126,12 @@ export const SELECTED_WORKS: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:13",
     src: "/media/convo-2025.mp4",
+    previewSrc: "/media-web/convo-2025.mp4",
     posterSrc: "/posters/convo-2025.jpg",
   },
-];
-
-export const FULL_ARCHIVE: PortfolioItem[] = [
-  ...SELECTED_WORKS,
   {
     id: "freeze-frame-suwa",
-    index: "08",
+    index: "03",
     kind: "video",
     titleTop: "Freeze Frame V3:",
     titleBottom: "Suwa Cut",
@@ -134,25 +141,12 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
     specs: "1080x1920 · 30 FPS",
     timecode: "00:00:18",
     src: "/media/freeze-frame-suwa.mp4",
+    previewSrc: "/media-web/freeze-frame-suwa.mp4",
     posterSrc: "/posters/freeze-frame-suwa.jpg",
   },
   {
-    id: "thursday-2025",
-    index: "09",
-    kind: "video",
-    titleTop: "Thursday",
-    titleBottom: "Service Motion",
-    client: "CU Chapel Visuals",
-    category: "STAGE MOTION",
-    year: "2025",
-    specs: "1920x1080 · 30 FPS",
-    timecode: "00:00:15",
-    src: "/media/thursday-2025.mp4",
-    posterSrc: "/posters/thursday-2025.jpg",
-  },
-  {
     id: "faithful-swep",
-    index: "10",
+    index: "04",
     kind: "video",
     titleTop: "Faithful —",
     titleBottom: "SWEP Choir",
@@ -162,7 +156,31 @@ export const FULL_ARCHIVE: PortfolioItem[] = [
     specs: "1920x1080 · 30 FPS",
     timecode: "00:00:12",
     src: "/media/faithful-swep.mp4",
+    previewSrc: "/media-web/faithful-swep.mp4",
     posterSrc: "/posters/faithful-swep.jpg",
+  },
+];
+
+export const FULL_ARCHIVE: PortfolioItem[] = [
+  ...SCROLL_REEL_WORKS,
+  ...SELECTED_WORKS.map((w, idx) => ({
+    ...w,
+    index: String(SCROLL_REEL_WORKS.length + idx + 1).padStart(2, "0"),
+  })),
+  {
+    id: "thursday-2025",
+    index: "10",
+    kind: "video",
+    titleTop: "Thursday",
+    titleBottom: "Service Motion",
+    client: "CU Chapel Visuals",
+    category: "STAGE MOTION",
+    year: "2025",
+    specs: "1920x1080 · 30 FPS",
+    timecode: "00:00:15",
+    src: "/media/thursday-2025.mp4",
+    previewSrc: "/media-web/thursday-2025.mp4",
+    posterSrc: "/posters/thursday-2025.jpg",
   },
   // Verified Graphic Designs
   {

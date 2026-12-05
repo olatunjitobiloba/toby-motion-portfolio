@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, useScroll } from "framer-motion";
 import {
   FULL_ARCHIVE,
   PortfolioItem,
-  SELECTED_WORKS,
+  SCROLL_REEL_WORKS,
 } from "./data/works";
 import { HeroSection } from "./components/HeroSection";
+import { ZajnoScrollReel } from "./components/ZajnoScrollReel";
+import { KineticBand } from "./components/KineticBand";
 import { WorksSection } from "./components/WorksSection";
 import { ArchiveSection } from "./components/ArchiveSection";
 import { TheaterModal } from "./components/TheaterModal";
@@ -15,6 +17,7 @@ export function App() {
   const [page, setPage] = useState<"home" | "archive">(() =>
     window.location.hash === "#/archive" ? "archive" : "home"
   );
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const onHash = () => {
@@ -40,6 +43,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100dvh] bg-[#F6F5F1] text-[#121211]">
+        {/* Fixed top scroll-progress hairline */}
+        <motion.div
+          style={{ scaleX: scrollYProgress, transformOrigin: "0% 50%" }}
+          className="fixed top-0 left-0 right-0 z-40 h-[2px] bg-[#D93829]"
+          aria-hidden="true"
+        />
+
         {page === "archive" ? (
           <ArchiveSection
             onSelectItem={(item) => setSelectedWork(item)}
@@ -49,10 +59,14 @@ export function App() {
           <>
             <main>
               <HeroSection
-                featured={SELECTED_WORKS[0]}
+                featured={SCROLL_REEL_WORKS[0]}
                 onOpenWork={(w) => setSelectedWork(w)}
                 onOpenArchive={() => navigateTo("archive")}
               />
+
+              <ZajnoScrollReel onSelectWork={(w) => setSelectedWork(w)} />
+
+              <KineticBand />
 
               <WorksSection
                 onSelectWork={(w) => setSelectedWork(w)}

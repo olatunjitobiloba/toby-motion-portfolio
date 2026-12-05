@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Play } from "lucide-react";
 import { PortfolioItem } from "../data/works";
 import { ViewfinderBrackets } from "./ViewfinderBrackets";
@@ -16,8 +16,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenWork,
   onOpenArchive,
 }) => {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -64]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.2]);
+  const cardScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-between px-[5vw] pt-6 pb-[5vh]">
+    <section
+      ref={heroRef}
+      className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden px-[5vw] pt-6 pb-[5vh]"
+    >
       {/* Sparse 3-zone Top HUD */}
       <header className="flex items-center justify-between gap-4 border-b border-black/[0.09] pb-4">
         <span className="font-mono text-xs tracking-[0.16em] uppercase text-[#121211]">
@@ -53,8 +67,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </motion.a>
       </header>
 
-      {/* Stepped 2-line Masked Kinetic Headline (Plus Jakarta Sans Neo-Grotesque) */}
-      <div className="my-auto pt-12 pb-8">
+      {/* Stepped 2-line Masked Kinetic Headline with Scroll Parallax */}
+      <motion.div
+        style={{ y: headlineY, opacity: headlineOpacity }}
+        className="my-auto pt-12 pb-8"
+      >
         <p className="nl-fade mb-5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#666560]">
           Motion Graphics · Creative Direction · Stage Visuals
         </p>
@@ -70,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
           </span>
         </h1>
-      </div>
+      </motion.div>
 
       {/* Bottom Split: Plain Studio Bio (Left) + Morphing Reel Reveal Card (Right) */}
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
@@ -91,9 +108,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Corner Showreel Trigger Card */}
-        <div
-          className="nl-fade relative self-start lg:self-end"
-          style={{ animationDelay: "0.7s" }}
+        <motion.div
+          style={{ scale: cardScale, y: cardY }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.25, ease: [0.19, 1, 0.22, 1] }}
+          className="relative self-start lg:self-end"
         >
           <div
             className="nl-fade pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-9 -left-24 select-none"
@@ -138,11 +158,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={springGentle}
-            layoutId={`reel-stage-${featured.id}`}
+            layoutId="hero-reel-stage"
             className="group relative block w-[clamp(18rem,28vw,28rem)] aspect-video overflow-hidden rounded-xl border border-black/15 bg-[#121211] text-left shadow-[0_8px_30px_rgba(18,18,17,0.1)] cursor-pointer"
           >
             <video
-              src={featured.src}
+              src={featured.previewSrc ?? featured.src}
               poster={featured.posterSrc}
               autoPlay
               muted
@@ -162,7 +182,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {featured.timecode}
             </span>
           </motion.button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
