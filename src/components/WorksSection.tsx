@@ -188,12 +188,10 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
               <h3 className="font-display font-medium tracking-[-0.03em] text-3xl sm:text-5xl text-[#121211]">
                 {activeWork.titleBottom}
               </h3>
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] tracking-[0.12em] uppercase text-[#666560]">
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] tracking-[0.12em] uppercase text-[#666560]">
                 <span>{activeWork.client}</span>
-                <span className="text-[#94928B]">•</span>
-                <span>{activeWork.specs}</span>
-                <span className="text-[#94928B]">•</span>
-                <span>{activeWork.timecode}</span>
+                <span className="text-[#94928B]">·</span>
+                <span>{activeWork.year}</span>
               </div>
             </div>
           </div>
